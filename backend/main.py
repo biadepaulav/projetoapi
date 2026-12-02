@@ -1,6 +1,7 @@
 from fastapi import FastAPI  # importa o FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware  # importa o middleware de CORS
+from rotas import clientes, senioridade, tatuadores, agendamentos, estilos, usuarios
 
 from rotas import clientes, senioridade, tatuadores, agendamentos # importa as rotas de clientes
 import os
@@ -24,6 +25,7 @@ app.include_router(senioridade.router)   # ← registra a nova rota
 app.include_router(tatuadores.router)
 app.include_router(agendamentos.router)
 app.include_router(estilos.router, prefix="/estilos", tags=["Estilos"])
+app.include_router(usuarios.router, prefix="/usuarios", tags=["Usuários"])
 
 @app.get("/")                # define que essa função responde ao endereço "/"
 def inicio():                # quando alguém acessar "/", essa função vai rodar
