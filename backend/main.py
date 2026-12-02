@@ -23,6 +23,7 @@ app.include_router(clientes.router)  # registra as rotas de clientes na API
 app.include_router(senioridade.router)   # ← registra a nova rota
 app.include_router(tatuadores.router)
 app.include_router(agendamentos.router)
+app.include_router(estilos.router, prefix="/estilos", tags=["Estilos"])
 
 @app.get("/")                # define que essa função responde ao endereço "/"
 def inicio():                # quando alguém acessar "/", essa função vai rodar
